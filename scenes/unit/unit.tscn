@@ -3,8 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://b42p446vidva7" path="res://assets/32rogues/animals.png" id="1_fmv3f"]
 [ext_resource type="Script" uid="uid://uldvr0bb5t30" path="res://scenes/unit/unit.gd" id="1_fvc8g"]
 [ext_resource type="Resource" uid="uid://cynrgvh1cclg" path="res://data/units/wolf.tres" id="2_vh40f"]
+[ext_resource type="Material" uid="uid://brebopqg7iim5" path="res://assets/prototype_assets/shaders/2d_outline_shader.tres" id="3_3po7s"]
 [ext_resource type="Script" uid="uid://dm14ep0xfkojf" path="res://components/drag_and_drop.gd" id="4_bhlit"]
 [ext_resource type="Script" uid="uid://bfgsix0hix3ak" path="res://components/velocity_based_rotation.gd" id="5_vgvef"]
+[ext_resource type="Script" uid="uid://ry7dva4jec1m" path="res://components/outline_highlighter.gd" id="7_0wuuu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmv3f"]
 size = Vector2(36, 36)
@@ -34,8 +36,12 @@ border_color = Color(0.23137255, 0.11372549, 0.09803922, 1)
 [node name="Unit" type="Area2D" unique_id=1842228727]
 script = ExtResource("1_fvc8g")
 stats = ExtResource("2_vh40f")
+metadata/_edit_group_ = true
 
-[node name="Skin" type="Sprite2D" parent="." unique_id=1235307135]
+[node name="Visuals" type="CanvasGroup" parent="." unique_id=410811217]
+material = ExtResource("3_3po7s")
+
+[node name="Skin" type="Sprite2D" parent="Visuals" unique_id=1235307135]
 position = Vector2(16, 8)
 texture = ExtResource("1_fmv3f")
 region_enabled = true
@@ -70,7 +76,16 @@ target = NodePath("..")
 
 [node name="VelocityBasedRotation" type="Node" parent="." unique_id=322762561 node_paths=PackedStringArray("target")]
 script = ExtResource("5_vgvef")
-target = NodePath("../Skin")
+target = NodePath("../Visuals/Skin")
 lerp_seconds = 0.3
 rotation_multiplier = 30
 x_velocity_threshold = 1.0
+
+[node name="OutlineHighlighter" type="Node" parent="." unique_id=2016779928 node_paths=PackedStringArray("visuals")]
+script = ExtResource("7_0wuuu")
+visuals = NodePath("../Visuals")
+outline_color = Color(1, 1, 1, 1)
+outline_thickness = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
