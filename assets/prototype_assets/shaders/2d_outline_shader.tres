@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://bre7ancmxnhyk" path="res://assets/prototype_assets/shaders/2d_outline.gdshader" id="1_aee1a"]
 
 [resource]
+resource_local_to_scene = true
 shader = ExtResource("1_aee1a")
 shader_parameter/line_color = Color(1, 1, 1, 1)
 shader_parameter/line_thickness = 0

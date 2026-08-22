@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://o1k3ojx47r81" path="res://scenes/arena/arena.gd" id="1_aj7ud"]
 [ext_resource type="Texture2D" uid="uid://mbxv0ayrsu3d" path="res://assets/prototype_assets/sprites/star_particle.png" id="2_5tue2"]
 [ext_resource type="TileSet" uid="uid://c7tmxr57uccaf" path="res://scenes/arena/tileset2.tres" id="2_8trdl"]
+[ext_resource type="PackedScene" uid="uid://vj15qhnyff47" path="res://scenes/unit/unit.tscn" id="5_asdgj"]
+[ext_resource type="Script" uid="uid://d2ldu0xt5rtk3" path="res://components/unit_grid.gd" id="5_jx0ua"]
 
 [sub_resource type="Curve" id="Curve_5tue2"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25559106, 1), 0.0, 0.0, 0, 0, Vector2(0.7476038, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -71,6 +73,10 @@ tile_set = ExtResource("1_1qjuf")
 [node name="Highlight" type="TileMapLayer" parent="GameArea" unique_id=1534083063]
 tile_set = ExtResource("2_8trdl")
 
+[node name="AreaUnitGrid" type="Node2D" parent="GameArea" unique_id=1653486181]
+script = ExtResource("5_jx0ua")
+size = Vector2i(4, 7)
+
 [node name="Bench" type="TileMapLayer" parent="." unique_id=447847201]
 position = Vector2(160, 320)
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAsAAAABAAAAAAAAAAcAAAACAAAAAAAAAAsAAAADAAAAAAAAAAcAAAAEAAAAAAAAAAsAAAAFAAAAAAAAAAcAAAAGAAAAAAAAAAsAAAAHAAAAAAAAAAcAAAAIAAAAAAAAAAsAAAAJAAAAAAAAAAcAAAA=")
@@ -80,3 +86,16 @@ metadata/_edit_group_ = true
 
 [node name="Highlight" type="TileMapLayer" parent="Bench" unique_id=1693142117]
 tile_set = ExtResource("2_8trdl")
+
+[node name="Unit" parent="Bench" unique_id=1842228727 instance=ExtResource("5_asdgj")]
+position = Vector2(32, -160)
+
+[node name="Unit2" parent="Bench" unique_id=1481222340 instance=ExtResource("5_asdgj")]
+position = Vector2(64, -160)
+
+[node name="Unit3" parent="Bench" unique_id=791830359 instance=ExtResource("5_asdgj")]
+position = Vector2(128, -160)
+
+[node name="BenchUnitGrid" type="Node2D" parent="Bench" unique_id=29589354]
+script = ExtResource("5_jx0ua")
+size = Vector2i(10, 1)
