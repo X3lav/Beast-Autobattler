@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://d2yqg0gwb1i8x" path="res://components/unit_mover.gd" id="9_6w4xk"]
 [ext_resource type="Resource" uid="uid://b7ho880vw2rwj" path="res://data/units/gorilla.tres" id="9_xgbxb"]
 [ext_resource type="Script" uid="uid://dj781lsag1pfy" path="res://components/unit_spawner.gd" id="12_vmsrg"]
+[ext_resource type="PackedScene" uid="uid://cijn6cu68rlws" path="res://scenes/sell_portal/sell_portal.tscn" id="13_fv88w"]
+[ext_resource type="Resource" uid="uid://s33imowyo8ns" path="res://data/player/player_stats.tres" id="14_w4nra"]
 
 [sub_resource type="Curve" id="Curve_5tue2"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25559106, 1), 0.0, 0.0, 0, 0, Vector2(0.7476038, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -136,3 +138,7 @@ play_areas = [NodePath("../GameArea"), NodePath("../Bench")]
 script = ExtResource("12_vmsrg")
 bench = NodePath("../Bench")
 game_area = NodePath("../GameArea")
+
+[node name="SellPortal" parent="." unique_id=359726313 instance=ExtResource("13_fv88w")]
+position = Vector2(80, 288)
+player_stats = ExtResource("14_w4nra")
