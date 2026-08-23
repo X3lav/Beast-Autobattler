@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://bs5y4vmbjabla"]
+
+[ext_resource type="Script" uid="uid://cbf8ihlufxhac" path="res://data/units/unit_stats.gd" id="1_xb18t"]
+
+[resource]
+script = ExtResource("1_xb18t")
+name = "Grizzly Bear"
+rarity = 2
+gold_cost = 4
+metadata/_custom_type_script = "uid://cbf8ihlufxhac"

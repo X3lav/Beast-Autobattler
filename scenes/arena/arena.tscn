@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://vj15qhnyff47" path="res://scenes/unit/unit.tscn" id="5_asdgj"]
 [ext_resource type="Script" uid="uid://d2ldu0xt5rtk3" path="res://components/unit_grid.gd" id="5_jx0ua"]
 [ext_resource type="Script" uid="uid://bx633cv2mu0vw" path="res://components/tile_highlighter.gd" id="7_ii07k"]
+[ext_resource type="Resource" uid="uid://bs5y4vmbjabla" path="res://data/units/grizzly_bear.tres" id="9_2ml6w"]
+[ext_resource type="Script" uid="uid://d2yqg0gwb1i8x" path="res://components/unit_mover.gd" id="9_6w4xk"]
+[ext_resource type="Resource" uid="uid://b7ho880vw2rwj" path="res://data/units/gorilla.tres" id="9_xgbxb"]
+[ext_resource type="Script" uid="uid://dj781lsag1pfy" path="res://components/unit_spawner.gd" id="12_vmsrg"]
 
 [sub_resource type="Curve" id="Curve_5tue2"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25559106, 1), 0.0, 0.0, 0, 0, Vector2(0.7476038, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -60,12 +64,13 @@ texture = ExtResource("2_5tue2")
 lifetime = 6.0
 process_material = SubResource("ParticleProcessMaterial_5tue2")
 
-[node name="GameArea" type="TileMapLayer" parent="." unique_id=1622308565 node_paths=PackedStringArray("unit_grid")]
+[node name="GameArea" type="TileMapLayer" parent="." unique_id=1622308565 node_paths=PackedStringArray("unit_grid", "tile_highlighter")]
 position = Vector2(160, 32)
 tile_map_data = PackedByteArray("AAAAAAEAAAAAAAwAAAAAAAMAAAAAAAwAAAAAAAUAAAAAAAwAAAABAAYAAAAAAAwAAAABAAQAAAAAAAwAAAABAAIAAAACAAwAAAABAAAAAAADAAwAAAACAAEAAAAAAAwAAAACAAMAAAAAAAwAAAACAAUAAAABAAwAAAADAAYAAAAAAAwAAAADAAQAAAAAAAwAAAADAAIAAAAAAAwAAAADAAAAAAAAAAwAAAAEAAEAAAABAAwAAAAEAAMAAAAAAAwAAAAEAAUAAAAAAAwAAAAFAAYAAAAAAAwAAAAFAAQAAAADAAwAAAAFAAIAAAAAAAwAAAAFAAAAAAAAAAwAAAAGAAEAAAAAAAwAAAAGAAMAAAAAAAwAAAAGAAUAAAAAAAwAAAAHAAYAAAAAAAwAAAAHAAQAAAAAAAwAAAAHAAIAAAAAAAwAAAAHAAAAAAAAAAwAAAAIAAEAAAAAAAwAAAAIAAMAAAABAAwAAAAIAAUAAAAAAAwAAAAJAAYAAAACAAwAAAAJAAQAAAAAAAwAAAAJAAIAAAAAAAwAAAAJAAAAAAADAAwAAAA=")
 tile_set = ExtResource("1_1qjuf")
 script = ExtResource("4_u52cf")
 unit_grid = NodePath("AreaUnitGrid")
+tile_highlighter = NodePath("TileHighlighter")
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
@@ -83,16 +88,18 @@ size = Vector2i(4, 7)
 
 [node name="TileHighlighter" type="Node" parent="GameArea" unique_id=2069036037 node_paths=PackedStringArray("play_area", "highlight_layer")]
 script = ExtResource("7_ii07k")
+enabled = false
 play_area = NodePath("..")
 highlight_layer = NodePath("../Highlight")
 tile = Vector2i(3, 0)
 
-[node name="Bench" type="TileMapLayer" parent="." unique_id=447847201 node_paths=PackedStringArray("unit_grid")]
+[node name="Bench" type="TileMapLayer" parent="." unique_id=447847201 node_paths=PackedStringArray("unit_grid", "tile_highlighter")]
 position = Vector2(160, 320)
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAsAAAABAAAAAAAAAAcAAAACAAAAAAAAAAsAAAADAAAAAAAAAAcAAAAEAAAAAAAAAAsAAAAFAAAAAAAAAAcAAAAGAAAAAAAAAAsAAAAHAAAAAAAAAAcAAAAIAAAAAAAAAAsAAAAJAAAAAAAAAAcAAAA=")
 tile_set = ExtResource("2_8trdl")
 script = ExtResource("4_u52cf")
 unit_grid = NodePath("BenchUnitGrid")
+tile_highlighter = NodePath("TileHighlighter")
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
@@ -104,9 +111,11 @@ position = Vector2(32, -160)
 
 [node name="Unit2" parent="Bench" unique_id=1481222340 instance=ExtResource("5_asdgj")]
 position = Vector2(64, -160)
+stats = ExtResource("9_xgbxb")
 
 [node name="Unit3" parent="Bench" unique_id=791830359 instance=ExtResource("5_asdgj")]
 position = Vector2(128, -160)
+stats = ExtResource("9_2ml6w")
 
 [node name="BenchUnitGrid" type="Node2D" parent="Bench" unique_id=29589354]
 script = ExtResource("5_jx0ua")
@@ -114,6 +123,16 @@ size = Vector2i(10, 1)
 
 [node name="TileHighlighter" type="Node" parent="Bench" unique_id=2125302305 node_paths=PackedStringArray("play_area", "highlight_layer")]
 script = ExtResource("7_ii07k")
+enabled = false
 play_area = NodePath("..")
 highlight_layer = NodePath("../Highlight")
 tile = Vector2i(3, 0)
+
+[node name="UnitMover" type="Node" parent="." unique_id=2127812194 node_paths=PackedStringArray("play_areas")]
+script = ExtResource("9_6w4xk")
+play_areas = [NodePath("../GameArea"), NodePath("../Bench")]
+
+[node name="UnitSpawner" type="Node" parent="." unique_id=238630289 node_paths=PackedStringArray("bench", "game_area")]
+script = ExtResource("12_vmsrg")
+bench = NodePath("../Bench")
+game_area = NodePath("../GameArea")
