@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://dw7036wajl26u"]
+
+[ext_resource type="Script" uid="uid://cbf8ihlufxhac" path="res://data/units/unit_stats.gd" id="1_ccjdt"]
+
+[resource]
+script = ExtResource("1_ccjdt")
+name = "Wolf"
+tier = 3
+skin_coordinates = Vector2i(6, 4)
+metadata/_custom_type_script = "uid://cbf8ihlufxhac"

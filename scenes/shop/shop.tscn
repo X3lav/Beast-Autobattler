@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bwk5ierow646t" path="res://scenes/shop/shop.gd" id="1_ptf86"]
 [ext_resource type="Resource" uid="uid://s33imowyo8ns" path="res://data/player/player_stats.tres" id="2_ge4d2"]
 [ext_resource type="PackedScene" uid="uid://b6lhsyjkg6ji0" path="res://scenes/unit_card/unit_card.tscn" id="2_ptf86"]
+[ext_resource type="Resource" uid="uid://2q835le3iqd" path="res://data/unit_pool/unit_pool.tres" id="2_xcdpw"]
 [ext_resource type="PackedScene" uid="uid://bnjssdff2g7c6" path="res://scenes/xp_button/xp_button.tscn" id="3_ge4d2"]
 [ext_resource type="PackedScene" uid="uid://kaj8jqy5tej4" path="res://scenes/reroll_button/reroll_button.tscn" id="4_xcdpw"]
 [ext_resource type="PackedScene" uid="uid://b6rswpw5pev0t" path="res://scenes/xp_tracker/xp_tracker.tscn" id="5_tp26b"]
@@ -19,6 +20,7 @@ offset_bottom = 352.0
 grow_horizontal = 0
 theme_override_constants/separation = 10
 script = ExtResource("1_ptf86")
+unit_pool = ExtResource("2_xcdpw")
 player_stats = ExtResource("2_ge4d2")
 
 [node name="Top" type="HBoxContainer" parent="." unique_id=738841614]

@@ -3,6 +3,8 @@
 [ext_resource type="Material" uid="uid://brebopqg7iim5" path="res://assets/prototype_assets/shaders/2d_outline_shader.tres" id="1_g4w48"]
 [ext_resource type="Script" uid="uid://cr84i056vk0qq" path="res://scenes/sell_portal/sell_portal.gd" id="1_q37ab"]
 [ext_resource type="Texture2D" uid="uid://b1ro1ssup7dcp" path="res://assets/prototype_assets/sprites/tiles.png" id="2_se251"]
+[ext_resource type="Resource" uid="uid://2q835le3iqd" path="res://data/unit_pool/unit_pool.tres" id="2_svd6b"]
+[ext_resource type="Resource" uid="uid://s33imowyo8ns" path="res://data/player/player_stats.tres" id="3_6kxgn"]
 [ext_resource type="Script" uid="uid://ry7dva4jec1m" path="res://components/outline_highlighter.gd" id="3_q37ab"]
 [ext_resource type="Texture2D" uid="uid://c4awhqfup7o2k" path="res://assets/prototype_assets/sprites/gold.png" id="4_se251"]
 
@@ -15,6 +17,8 @@ shadow_color = Color(0, 0, 0, 0.6)
 
 [node name="SellPortal" type="Area2D" unique_id=359726313]
 script = ExtResource("1_q37ab")
+unit_pool = ExtResource("2_svd6b")
+player_stats = ExtResource("3_6kxgn")
 
 [node name="Visuals" type="CanvasGroup" parent="." unique_id=184191407]
 material = ExtResource("1_g4w48")

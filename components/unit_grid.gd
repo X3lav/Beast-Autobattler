@@ -14,6 +14,11 @@ func _ready() -> void:
 			units[Vector2i(i,j)] = null
 
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		print(units)
+
+
 func add_unit(tile: Vector2i, unit: Node) -> void:
 	units[tile] = unit
 	unit_grid_changed.emit()
