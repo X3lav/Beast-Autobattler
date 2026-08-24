@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://b6lhsyjkg6ji0"]
+
+[ext_resource type="Script" uid="uid://bfc6vo1qsco0a" path="res://scenes/unit_card/unit_card.gd" id="1_2ee4v"]
+[ext_resource type="FontFile" uid="uid://8di0jvr25vat" path="res://assets/prototype_assets/font/m5x7.ttf" id="1_efctb"]
+[ext_resource type="Texture2D" uid="uid://c4awhqfup7o2k" path="res://assets/prototype_assets/sprites/gold.png" id="2_2ee4v"]
+[ext_resource type="Resource" uid="uid://s33imowyo8ns" path="res://data/player/player_stats.tres" id="2_2yriv"]
+[ext_resource type="Texture2D" uid="uid://b42p446vidva7" path="res://assets/32rogues/animals.png" id="3_8ee35"]
+[ext_resource type="Resource" uid="uid://b7ho880vw2rwj" path="res://data/units/gorilla.tres" id="3_27mlq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0eb53"]
+line_spacing = 0.0
+font = ExtResource("1_efctb")
+font_color = Color(0.6, 0.8627451, 1, 0.7294118)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0eb53"]
+bg_color = Color(0.07058824, 0.2901961, 0.18039216, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vanes"]
+resource_local_to_scene = true
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.07058824, 0.2901961, 0.18039216, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vanes"]
+atlas = ExtResource("3_8ee35")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slf6f"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="UnitCard" type="Button" unique_id=181154167]
+custom_minimum_size = Vector2(80, 52)
+offset_right = 8.0
+offset_bottom = 8.0
+focus_mode = 0
+script = ExtResource("1_2ee4v")
+player_stats = ExtResource("2_2yriv")
+unit_stats = ExtResource("3_27mlq")
+
+[node name="BackDrop" type="ColorRect" parent="." unique_id=896157669]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.08235294, 0.1254902, 1)
+
+[node name="Traits" type="Label" parent="BackDrop" unique_id=903334194]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 43.0
+offset_bottom = 29.0
+text = "Beast
+Fighter"
+label_settings = SubResource("LabelSettings_0eb53")
+
+[node name="Bottom" type="Panel" parent="." unique_id=865686675]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0eb53")
+
+[node name="MarginContainer" type="MarginContainer" parent="Bottom" unique_id=419335281]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Bottom/MarginContainer" unique_id=1898902665]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="UnitName" type="Label" parent="Bottom/MarginContainer/HBoxContainer" unique_id=1159484664]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Gorilla"
+
+[node name="GoldContainer" type="HBoxContainer" parent="Bottom/MarginContainer/HBoxContainer" unique_id=2023651554]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="GoldIcon" type="TextureRect" parent="Bottom/MarginContainer/HBoxContainer/GoldContainer" unique_id=1791551437]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_2ee4v")
+stretch_mode = 5
+
+[node name="GoldCost" type="Label" parent="Bottom/MarginContainer/HBoxContainer/GoldContainer" unique_id=1715426711]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1"
+
+[node name="Border" type="Panel" parent="." unique_id=1543765265]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vanes")
+
+[node name="UnitIcon" type="TextureRect" parent="." unique_id=1901582009]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 34.0
+offset_bottom = 34.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_vanes")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EmptyPlaceHolder" type="Panel" parent="." unique_id=993474700]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_slf6f")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b7g53cji8loqj"]
+
+[ext_resource type="Texture2D" uid="uid://c4awhqfup7o2k" path="res://assets/prototype_assets/sprites/gold.png" id="1_b8bcr"]
+[ext_resource type="Script" uid="uid://bkmng051me2lw" path="res://scenes/gold_display/gold_display.gd" id="1_xbg0t"]
+[ext_resource type="Resource" uid="uid://s33imowyo8ns" path="res://data/player/player_stats.tres" id="2_72krb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0eb53"]
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.69803923)
+
+[node name="GoldDisplay" type="HBoxContainer" unique_id=103740438]
+custom_minimum_size = Vector2(32, 18)
+offset_right = 32.0
+offset_bottom = 18.0
+alignment = 2
+script = ExtResource("1_xbg0t")
+player_stats = ExtResource("2_72krb")
+
+[node name="Gold" type="Label" parent="." unique_id=2102310230]
+layout_mode = 2
+text = "99"
+label_settings = SubResource("LabelSettings_0eb53")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1615643693]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+texture = ExtResource("1_b8bcr")
+expand_mode = 1
+stretch_mode = 5
