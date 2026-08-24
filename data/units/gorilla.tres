@@ -1,9 +1,13 @@
 [gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://b7ho880vw2rwj"]
 
 [ext_resource type="Script" uid="uid://cbf8ihlufxhac" path="res://data/units/unit_stats.gd" id="1_nojdb"]
+[ext_resource type="Script" uid="uid://bkbfl411fdt16" path="res://data/traits/trait.gd" id="2_o3i4f"]
+[ext_resource type="Resource" uid="uid://bnxmqjfpybw6j" path="res://data/traits/fighter.tres" id="3_8vkfy"]
+[ext_resource type="Resource" uid="uid://dmf1tms33siqc" path="res://data/traits/human.tres" id="4_xcy1m"]
 
 [resource]
 script = ExtResource("1_nojdb")
 name = "Gorilla"
+traits = Array[ExtResource("2_o3i4f")]([ExtResource("3_8vkfy"), ExtResource("4_xcy1m")])
 skin_coordinates = Vector2i(1, 1)
 metadata/_custom_type_script = "uid://cbf8ihlufxhac"

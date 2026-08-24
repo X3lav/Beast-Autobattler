@@ -1,10 +1,14 @@
 [gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://bs5y4vmbjabla"]
 
 [ext_resource type="Script" uid="uid://cbf8ihlufxhac" path="res://data/units/unit_stats.gd" id="1_xb18t"]
+[ext_resource type="Script" uid="uid://bkbfl411fdt16" path="res://data/traits/trait.gd" id="2_5j5r3"]
+[ext_resource type="Resource" uid="uid://bnxmqjfpybw6j" path="res://data/traits/fighter.tres" id="3_8qwq3"]
+[ext_resource type="Resource" uid="uid://duu7fpn02sjk8" path="res://data/traits/elf.tres" id="4_x1evh"]
 
 [resource]
 script = ExtResource("1_xb18t")
 name = "Grizzly Bear"
 rarity = 2
 gold_cost = 4
+traits = Array[ExtResource("2_5j5r3")]([ExtResource("3_8qwq3"), ExtResource("4_x1evh")])
 metadata/_custom_type_script = "uid://cbf8ihlufxhac"

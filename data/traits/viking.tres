@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Trait" format=3 uid="uid://dfiec0vawiiwh"]
+
+[ext_resource type="Script" uid="uid://bkbfl411fdt16" path="res://data/traits/trait.gd" id="1_8n85b"]
+[ext_resource type="Texture2D" uid="uid://cmjp32ur0thqa" path="res://assets/prototype_assets/sprites/traits/viking.png" id="1_dkmjx"]
+
+[resource]
+script = ExtResource("1_8n85b")
+name = "Viking"
+icon = ExtResource("1_dkmjx")
+levels = 2
+unit_requirements = Array[int]([2, 3])
+unit_modifiers = Array[PackedScene]([null, null])
+metadata/_custom_type_script = "uid://bkbfl411fdt16"

@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://cijn6cu68rlws" path="res://scenes/sell_portal/sell_portal.tscn" id="13_fv88w"]
 [ext_resource type="PackedScene" uid="uid://b4fkujap7uoiy" path="res://scenes/shop/shop.tscn" id="15_w4nra"]
 [ext_resource type="Script" uid="uid://bwhi8aj2nma7p" path="res://components/unit_combiner.gd" id="16_t3vx8"]
+[ext_resource type="PackedScene" uid="uid://dmwufr5bup2wi" path="res://scenes/team_size_ui/team_size_ui.tscn" id="17_rhjlh"]
+[ext_resource type="Resource" uid="uid://s33imowyo8ns" path="res://data/player/player_stats.tres" id="18_tp84n"]
+[ext_resource type="PackedScene" uid="uid://cf3enhh0ihgqi" path="res://scenes/traits/traits.tscn" id="19_8kk48"]
 
 [sub_resource type="Curve" id="Curve_5tue2"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25559106, 1), 0.0, 0.0, 0, 0, Vector2(0.7476038, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -156,3 +159,18 @@ one_shot = true
 
 [node name="Shop" parent="UI" unique_id=1422970066 instance=ExtResource("15_w4nra")]
 unique_name_in_owner = true
+
+[node name="TeamSizeUI" parent="UI" unique_id=443479629 node_paths=PackedStringArray("arena_grid") instance=ExtResource("17_rhjlh")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -23.0
+offset_top = 4.0
+offset_right = 23.0
+offset_bottom = 28.0
+grow_horizontal = 2
+player_stats = ExtResource("18_tp84n")
+arena_grid = NodePath("../../GameArea/AreaUnitGrid")
+
+[node name="Traits" parent="UI" unique_id=840178176 node_paths=PackedStringArray("arena_grid") instance=ExtResource("19_8kk48")]
+arena_grid = NodePath("../../GameArea/AreaUnitGrid")

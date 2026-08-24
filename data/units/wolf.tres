@@ -1,9 +1,13 @@
 [gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://cynrgvh1cclg"]
 
 [ext_resource type="Script" uid="uid://cbf8ihlufxhac" path="res://data/units/unit_stats.gd" id="1_naonq"]
+[ext_resource type="Script" uid="uid://bkbfl411fdt16" path="res://data/traits/trait.gd" id="2_xpvn6"]
+[ext_resource type="Resource" uid="uid://bnxmqjfpybw6j" path="res://data/traits/fighter.tres" id="3_p68bg"]
+[ext_resource type="Resource" uid="uid://dfiec0vawiiwh" path="res://data/traits/viking.tres" id="4_2j33h"]
 
 [resource]
 script = ExtResource("1_naonq")
 name = "Wolf"
+traits = Array[ExtResource("2_xpvn6")]([ExtResource("3_p68bg"), ExtResource("4_2j33h")])
 skin_coordinates = Vector2i(6, 4)
 metadata/_custom_type_script = "uid://cbf8ihlufxhac"
