@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://dj781lsag1pfy" path="res://components/unit_spawner.gd" id="12_vmsrg"]
 [ext_resource type="PackedScene" uid="uid://cijn6cu68rlws" path="res://scenes/sell_portal/sell_portal.tscn" id="13_fv88w"]
 [ext_resource type="PackedScene" uid="uid://b4fkujap7uoiy" path="res://scenes/shop/shop.tscn" id="15_w4nra"]
+[ext_resource type="Script" uid="uid://bwhi8aj2nma7p" path="res://components/unit_combiner.gd" id="16_t3vx8"]
 
 [sub_resource type="Curve" id="Curve_5tue2"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25559106, 1), 0.0, 0.0, 0, 0, Vector2(0.7476038, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -132,6 +133,9 @@ play_area = NodePath("..")
 highlight_layer = NodePath("../Highlight")
 tile = Vector2i(3, 0)
 
+[node name="SellPortal" parent="." unique_id=359726313 instance=ExtResource("13_fv88w")]
+position = Vector2(80, 288)
+
 [node name="UnitMover" type="Node" parent="." unique_id=2127812194 node_paths=PackedStringArray("play_areas")]
 script = ExtResource("9_6w4xk")
 play_areas = [NodePath("../GameArea"), NodePath("../Bench")]
@@ -141,8 +145,12 @@ script = ExtResource("12_vmsrg")
 bench = NodePath("../Bench")
 game_area = NodePath("../GameArea")
 
-[node name="SellPortal" parent="." unique_id=359726313 instance=ExtResource("13_fv88w")]
-position = Vector2(80, 288)
+[node name="UnitCombiner" type="Node" parent="." unique_id=1279417523 node_paths=PackedStringArray("buffer_timer")]
+script = ExtResource("16_t3vx8")
+buffer_timer = NodePath("BufferTimer")
+
+[node name="BufferTimer" type="Timer" parent="UnitCombiner" unique_id=1553025958]
+one_shot = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=128443307]
 

@@ -6,7 +6,9 @@
 [ext_resource type="Material" uid="uid://brebopqg7iim5" path="res://assets/prototype_assets/shaders/2d_outline_shader.tres" id="3_3po7s"]
 [ext_resource type="Script" uid="uid://dm14ep0xfkojf" path="res://components/drag_and_drop.gd" id="4_bhlit"]
 [ext_resource type="Script" uid="uid://bfgsix0hix3ak" path="res://components/velocity_based_rotation.gd" id="5_vgvef"]
+[ext_resource type="PackedScene" uid="uid://dtsyvlag38uvp" path="res://scenes/tier_icon/tier_icon.tscn" id="5_w7udy"]
 [ext_resource type="Script" uid="uid://ry7dva4jec1m" path="res://components/outline_highlighter.gd" id="7_0wuuu"]
+[ext_resource type="Script" uid="uid://16opaeda7pdh" path="res://components/unit_animations.gd" id="9_vqlpx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmv3f"]
 size = Vector2(36, 36)
@@ -70,6 +72,10 @@ theme_override_styles/background = SubResource("StyleBoxFlat_vh40f")
 theme_override_styles/fill = SubResource("StyleBoxFlat_bhlit")
 show_percentage = false
 
+[node name="TierIcon" parent="." unique_id=930093567 instance=ExtResource("5_w7udy")]
+offset_top = -13.0
+offset_bottom = -3.0
+
 [node name="DragAndDrop" type="Node" parent="." unique_id=1606620861 node_paths=PackedStringArray("target")]
 script = ExtResource("4_bhlit")
 target = NodePath("..")
@@ -86,6 +92,10 @@ script = ExtResource("7_0wuuu")
 visuals = NodePath("../Visuals")
 outline_color = Color(1, 1, 1, 1)
 outline_thickness = 1
+
+[node name="UnitAnimations" type="Node" parent="." unique_id=1941975762 node_paths=PackedStringArray("unit")]
+script = ExtResource("9_vqlpx")
+unit = NodePath("..")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

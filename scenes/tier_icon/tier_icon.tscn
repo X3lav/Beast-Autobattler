@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dtsyvlag38uvp"]
+
+[ext_resource type="Texture2D" uid="uid://cj1cl8jdui60n" path="res://assets/prototype_assets/sprites/level1.png" id="1_do4qs"]
+[ext_resource type="Script" uid="uid://q18po506rqx2" path="res://scenes/tier_icon/tier_icon.gd" id="2_rh1px"]
+[ext_resource type="Resource" uid="uid://dw7036wajl26u" path="res://data/units/wolf_test.tres" id="3_45qg6"]
+
+[node name="TierIcon" type="TextureRect" unique_id=930093567]
+custom_minimum_size = Vector2(10, 10)
+offset_right = 10.0
+offset_bottom = 10.0
+texture = ExtResource("1_do4qs")
+stretch_mode = 5
+script = ExtResource("2_rh1px")
+stats = ExtResource("3_45qg6")
