@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cgoq5wc2lck8e"]
+
+[ext_resource type="Script" uid="uid://duarcrpmfk6nw" path="res://scenes/audio_player/audio_player.gd" id="1_pv6mp"]
+
+[node name="MusicPlayer" type="Node" unique_id=698720717]
+script = ExtResource("1_pv6mp")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1428269121]
+bus = &"Music"
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=1355460719]
+bus = &"Music"
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=428188805]
+bus = &"Music"
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="." unique_id=258653283]
+bus = &"Music"

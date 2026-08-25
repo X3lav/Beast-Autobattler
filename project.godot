@@ -15,6 +15,15 @@ run/main_scene="uid://ey1egg34gu7i"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://n1e7ulvqtsst"
+
+[autoload]
+
+MusicPlayer="*uid://cgoq5wc2lck8e"
+SFXPlayer="*uid://bgviw4g0c5tdg"
+
 [display]
 
 window/size/viewport_width=640

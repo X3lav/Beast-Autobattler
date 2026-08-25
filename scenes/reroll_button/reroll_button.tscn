@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c4awhqfup7o2k" path="res://assets/prototype_assets/sprites/gold.png" id="5_nmijp"]
 [ext_resource type="Resource" uid="uid://s33imowyo8ns" path="res://data/player/player_stats.tres" id="5_vu61b"]
 [ext_resource type="Texture2D" uid="uid://b8ht5o2amn6iw" path="res://assets/prototype_assets/sprites/refresh.png" id="6_jb36e"]
+[ext_resource type="AudioStream" uid="uid://cjrjne6mkcml3" path="res://assets/prototype_assets/sfx/reroll.ogg" id="6_rq2ar"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0eb53"]
 font = ExtResource("4_rq2ar")
@@ -23,6 +24,7 @@ theme_override_styles/pressed = ExtResource("2_ffn2c")
 theme_override_styles/hover = ExtResource("3_vu61b")
 script = ExtResource("4_ffn2c")
 player_stats = ExtResource("5_vu61b")
+reroll_sound = ExtResource("6_rq2ar")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1653932860]
 layout_mode = 1

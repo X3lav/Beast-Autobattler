@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://s33imowyo8ns" path="res://data/player/player_stats.tres" id="2_2yriv"]
 [ext_resource type="Texture2D" uid="uid://b42p446vidva7" path="res://assets/32rogues/animals.png" id="3_8ee35"]
 [ext_resource type="Resource" uid="uid://b7ho880vw2rwj" path="res://data/units/gorilla.tres" id="3_27mlq"]
+[ext_resource type="AudioStream" uid="uid://05sgyew2ynsi" path="res://assets/prototype_assets/sfx/buy.ogg" id="4_27mlq"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0eb53"]
 line_spacing = 0.0
@@ -41,6 +42,7 @@ focus_mode = 0
 script = ExtResource("1_2ee4v")
 player_stats = ExtResource("2_2yriv")
 unit_stats = ExtResource("3_27mlq")
+buy_sound = ExtResource("4_27mlq")
 
 [node name="BackDrop" type="ColorRect" parent="." unique_id=896157669]
 layout_mode = 1
