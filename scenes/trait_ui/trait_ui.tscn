@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://l1jq47dgo2n1" path="res://assets/prototype_assets/sprites/trait_background.png" id="1_6wntd"]
 [ext_resource type="Script" uid="uid://c4eictf27jx02" path="res://scenes/trait_ui/trait_ui.gd" id="1_v8mky"]
-[ext_resource type="Resource" uid="uid://duu7fpn02sjk8" path="res://data/traits/elf.tres" id="2_c4b2r"]
 [ext_resource type="Texture2D" uid="uid://b1aup08or8bao" path="res://assets/prototype_assets/sprites/traits/elf.png" id="2_v8mky"]
 [ext_resource type="FontFile" uid="uid://8di0jvr25vat" path="res://assets/prototype_assets/font/m5x7.ttf" id="3_c4b2r"]
 
@@ -18,7 +17,6 @@ shadow_color = Color(0, 0, 0, 1)
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_v8mky")
-trait_data = ExtResource("2_c4b2r")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1606972845]
 layout_mode = 2

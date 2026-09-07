@@ -5,15 +5,17 @@
 [ext_resource type="Texture2D" uid="uid://mbxv0ayrsu3d" path="res://assets/prototype_assets/sprites/star_particle.png" id="2_5tue2"]
 [ext_resource type="TileSet" uid="uid://c7tmxr57uccaf" path="res://scenes/arena/tileset2.tres" id="2_8trdl"]
 [ext_resource type="AudioStream" uid="uid://dwse76yhsgxvm" path="res://assets/prototype_assets/music/alexander_ehlers_twists.ogg" id="2_gy0qm"]
-[ext_resource type="Script" uid="uid://bxk1qtqcvswgs" path="res://components/play_area.gd" id="4_u52cf"]
-[ext_resource type="Script" uid="uid://d2ldu0xt5rtk3" path="res://components/unit_grid.gd" id="5_jx0ua"]
+[ext_resource type="Script" uid="uid://bxk1qtqcvswgs" path="res://custom_nodes/play_area.gd" id="4_u52cf"]
+[ext_resource type="Script" uid="uid://d2ldu0xt5rtk3" path="res://custom_nodes/unit_grid.gd" id="5_jx0ua"]
 [ext_resource type="Script" uid="uid://bx633cv2mu0vw" path="res://components/tile_highlighter.gd" id="7_ii07k"]
-[ext_resource type="Script" uid="uid://d2yqg0gwb1i8x" path="res://components/unit_mover.gd" id="9_6w4xk"]
-[ext_resource type="Script" uid="uid://dj781lsag1pfy" path="res://components/unit_spawner.gd" id="12_vmsrg"]
+[ext_resource type="Script" uid="uid://d2yqg0gwb1i8x" path="res://custom_nodes/unit_mover.gd" id="9_6w4xk"]
+[ext_resource type="Script" uid="uid://dj781lsag1pfy" path="res://custom_nodes/unit_spawner.gd" id="12_vmsrg"]
 [ext_resource type="PackedScene" uid="uid://cijn6cu68rlws" path="res://scenes/sell_portal/sell_portal.tscn" id="13_fv88w"]
+[ext_resource type="Script" uid="uid://c4uxe768faf7h" path="res://components/scene_spawner.gd" id="13_wqbss"]
 [ext_resource type="AudioStream" uid="uid://xgrsj3clmat0" path="res://assets/prototype_assets/sfx/unit_place.ogg" id="14_fir7s"]
+[ext_resource type="PackedScene" uid="uid://vj15qhnyff47" path="res://scenes/unit/unit.tscn" id="14_gy0qm"]
 [ext_resource type="PackedScene" uid="uid://b4fkujap7uoiy" path="res://scenes/shop/shop.tscn" id="15_w4nra"]
-[ext_resource type="Script" uid="uid://bwhi8aj2nma7p" path="res://components/unit_combiner.gd" id="16_t3vx8"]
+[ext_resource type="Script" uid="uid://bwhi8aj2nma7p" path="res://custom_nodes/unit_combiner.gd" id="16_t3vx8"]
 [ext_resource type="AudioStream" uid="uid://dubwbrp3e8hg3" path="res://assets/prototype_assets/sfx/combine.ogg" id="16_wqbss"]
 [ext_resource type="PackedScene" uid="uid://dmwufr5bup2wi" path="res://scenes/team_size_ui/team_size_ui.tscn" id="17_rhjlh"]
 [ext_resource type="Resource" uid="uid://s33imowyo8ns" path="res://data/player/player_stats.tres" id="18_tp84n"]
@@ -136,6 +138,11 @@ unit_place_sound = ExtResource("14_fir7s")
 script = ExtResource("12_vmsrg")
 bench = NodePath("../Bench")
 game_area = NodePath("../GameArea")
+
+[node name="SceneSpawner" type="Node" parent="UnitSpawner" unique_id=1780832331]
+script = ExtResource("13_wqbss")
+scene = ExtResource("14_gy0qm")
+metadata/_custom_type_script = "uid://c4uxe768faf7h"
 
 [node name="UnitCombiner" type="Node" parent="." unique_id=1279417523 node_paths=PackedStringArray("buffer_timer")]
 script = ExtResource("16_t3vx8")
