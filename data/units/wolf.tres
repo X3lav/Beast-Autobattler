@@ -9,5 +9,6 @@
 script = ExtResource("1_naonq")
 name = "Wolf"
 traits = Array[ExtResource("2_xpvn6")]([ExtResource("3_p68bg"), ExtResource("4_2j33h")])
+pool_count = 20
 skin_coordinates = Vector2i(6, 4)
 metadata/_custom_type_script = "uid://cbf8ihlufxhac"

@@ -2,6 +2,7 @@ class_name UnitStats
 extends Resource
 
 enum Rarity {COMMON, UNCOMMON, RARE, LEGENDARY}
+enum Team {PLAYER, ENEMY}
 
 const RARITY_COLORS := {
 	Rarity.COMMON: Color("124a2e"),
@@ -9,6 +10,14 @@ const RARITY_COLORS := {
 	Rarity.RARE: Color("ab0979"),
 	Rarity.LEGENDARY: Color("ea940b")
 }
+
+
+const TEAM_SPRITESHEET := {
+	Team.PLAYER: preload("res://assets/32rogues/animals.png"),
+	Team.ENEMY: preload("res://assets/32rogues/rogues.png")
+}
+
+
 
 @export var name: String
 
@@ -21,6 +30,9 @@ const RARITY_COLORS := {
 
 @export_category("Visuals")
 @export var skin_coordinates: Vector2i
+
+@export_category("Battle")
+@export var team: Team
 
 
 func get_combined_unit_count() -> int:

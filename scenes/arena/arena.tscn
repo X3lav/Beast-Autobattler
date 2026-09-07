@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bx633cv2mu0vw" path="res://components/tile_highlighter.gd" id="7_ii07k"]
 [ext_resource type="Script" uid="uid://d2yqg0gwb1i8x" path="res://custom_nodes/unit_mover.gd" id="9_6w4xk"]
 [ext_resource type="Script" uid="uid://dj781lsag1pfy" path="res://custom_nodes/unit_spawner.gd" id="12_vmsrg"]
+[ext_resource type="Resource" uid="uid://d1d06exwcefg" path="res://data/game_state/game_state.tres" id="13_fir7s"]
 [ext_resource type="PackedScene" uid="uid://cijn6cu68rlws" path="res://scenes/sell_portal/sell_portal.tscn" id="13_fv88w"]
 [ext_resource type="Script" uid="uid://c4uxe768faf7h" path="res://components/scene_spawner.gd" id="13_wqbss"]
 [ext_resource type="AudioStream" uid="uid://xgrsj3clmat0" path="res://assets/prototype_assets/sfx/unit_place.ogg" id="14_fir7s"]
@@ -132,12 +133,14 @@ position = Vector2(80, 288)
 [node name="UnitMover" type="Node" parent="." unique_id=2127812194 node_paths=PackedStringArray("play_areas")]
 script = ExtResource("9_6w4xk")
 play_areas = [NodePath("../GameArea"), NodePath("../Bench")]
+game_state = ExtResource("13_fir7s")
 unit_place_sound = ExtResource("14_fir7s")
 
 [node name="UnitSpawner" type="Node" parent="." unique_id=238630289 node_paths=PackedStringArray("bench", "game_area")]
 script = ExtResource("12_vmsrg")
 bench = NodePath("../Bench")
 game_area = NodePath("../GameArea")
+game_state = ExtResource("13_fir7s")
 
 [node name="SceneSpawner" type="Node" parent="UnitSpawner" unique_id=1780832331]
 script = ExtResource("13_wqbss")
