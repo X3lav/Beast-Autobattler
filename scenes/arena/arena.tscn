@@ -19,8 +19,11 @@
 [ext_resource type="Script" uid="uid://bwhi8aj2nma7p" path="res://custom_nodes/unit_combiner.gd" id="16_t3vx8"]
 [ext_resource type="AudioStream" uid="uid://dubwbrp3e8hg3" path="res://assets/prototype_assets/sfx/combine.ogg" id="16_wqbss"]
 [ext_resource type="PackedScene" uid="uid://dmwufr5bup2wi" path="res://scenes/team_size_ui/team_size_ui.tscn" id="17_rhjlh"]
+[ext_resource type="Script" uid="uid://b4nn8u3a1cp7t" path="res://custom_nodes/battle_handler.gd" id="18_l0cts"]
 [ext_resource type="Resource" uid="uid://s33imowyo8ns" path="res://data/player/player_stats.tres" id="18_tp84n"]
 [ext_resource type="PackedScene" uid="uid://cf3enhh0ihgqi" path="res://scenes/traits/traits.tscn" id="19_8kk48"]
+[ext_resource type="PackedScene" uid="uid://bx36lhtqgslwd" path="res://scenes/battle_unit/battle_unit.tscn" id="19_ybinm"]
+[ext_resource type="PackedScene" uid="uid://bjhx5420qx07d" path="res://scenes/start_battle_button/start_battle_button.tscn" id="22_gy0qm"]
 
 [sub_resource type="Curve" id="Curve_5tue2"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25559106, 1), 0.0, 0.0, 0, 0, Vector2(0.7476038, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -96,6 +99,10 @@ tile_set = ExtResource("2_8trdl")
 script = ExtResource("5_jx0ua")
 size = Vector2i(4, 7)
 
+[node name="BattleUnitGrid" type="Node2D" parent="GameArea" unique_id=839798062]
+script = ExtResource("5_jx0ua")
+size = Vector2i(10, 7)
+
 [node name="TileHighlighter" type="Node" parent="GameArea" unique_id=2069036037 node_paths=PackedStringArray("play_area", "highlight_layer")]
 script = ExtResource("7_ii07k")
 enabled = false
@@ -155,6 +162,19 @@ combine_sound = ExtResource("16_wqbss")
 [node name="BufferTimer" type="Timer" parent="UnitCombiner" unique_id=1553025958]
 one_shot = true
 
+[node name="BattleHandler" type="Node" parent="." unique_id=311365888 node_paths=PackedStringArray("game_area", "game_area_unit_grid", "battle_unit_grid")]
+script = ExtResource("18_l0cts")
+game_state = ExtResource("13_fir7s")
+game_area = NodePath("../GameArea")
+game_area_unit_grid = NodePath("../GameArea/AreaUnitGrid")
+battle_unit_grid = NodePath("../GameArea/BattleUnitGrid")
+metadata/_custom_type_script = "uid://b4nn8u3a1cp7t"
+
+[node name="SceneSpawner" type="Node" parent="BattleHandler" unique_id=1743302157]
+script = ExtResource("13_wqbss")
+scene = ExtResource("19_ybinm")
+metadata/_custom_type_script = "uid://c4uxe768faf7h"
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=128443307]
 
 [node name="Shop" parent="UI" unique_id=1422970066 instance=ExtResource("15_w4nra")]
@@ -164,13 +184,26 @@ unique_name_in_owner = true
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -23.0
+offset_left = -6.0
 offset_top = 4.0
-offset_right = 23.0
+offset_right = 40.0
 offset_bottom = 28.0
 grow_horizontal = 2
 player_stats = ExtResource("18_tp84n")
 arena_grid = NodePath("../../GameArea/AreaUnitGrid")
 
 [node name="Traits" parent="UI" unique_id=840178176 node_paths=PackedStringArray("arena_grid") instance=ExtResource("19_8kk48")]
+arena_grid = NodePath("../../GameArea/AreaUnitGrid")
+
+[node name="StartBattleButton" parent="UI" unique_id=1371732902 node_paths=PackedStringArray("arena_grid") instance=ExtResource("22_gy0qm")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -39.0
+offset_top = 4.0
+offset_right = -7.0
+offset_bottom = 28.0
+grow_horizontal = 2
+game_state = ExtResource("13_fir7s")
+player_stats = ExtResource("18_tp84n")
 arena_grid = NodePath("../../GameArea/AreaUnitGrid")

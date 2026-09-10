@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UnitStats" format=3 uid="uid://klo8akxni7yq"]
+
+[ext_resource type="Script" uid="uid://cbf8ihlufxhac" path="res://data/units/unit_stats.gd" id="1_bncb8"]
+[ext_resource type="Script" uid="uid://bkbfl411fdt16" path="res://data/traits/trait.gd" id="2_m70pa"]
+
+[resource]
+script = ExtResource("1_bncb8")
+name = "Zombie"
+team = 1
+metadata/_custom_type_script = "uid://cbf8ihlufxhac"
