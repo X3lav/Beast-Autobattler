@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://d2ldu0xt5rtk3" path="res://custom_nodes/unit_grid.gd" id="5_jx0ua"]
 [ext_resource type="Script" uid="uid://bx633cv2mu0vw" path="res://components/tile_highlighter.gd" id="7_ii07k"]
 [ext_resource type="Script" uid="uid://d2yqg0gwb1i8x" path="res://custom_nodes/unit_mover.gd" id="9_6w4xk"]
+[ext_resource type="Script" uid="uid://bq71qcagkr81j" path="res://custom_nodes/unit_navigation_debug.gd" id="10_ybinm"]
 [ext_resource type="Script" uid="uid://dj781lsag1pfy" path="res://custom_nodes/unit_spawner.gd" id="12_vmsrg"]
 [ext_resource type="Resource" uid="uid://d1d06exwcefg" path="res://data/game_state/game_state.tres" id="13_fir7s"]
 [ext_resource type="PackedScene" uid="uid://cijn6cu68rlws" path="res://scenes/sell_portal/sell_portal.tscn" id="13_fv88w"]
@@ -136,6 +137,15 @@ tile = Vector2i(3, 0)
 
 [node name="SellPortal" parent="." unique_id=359726313 instance=ExtResource("13_fv88w")]
 position = Vector2(80, 288)
+
+[node name="UnitNavigationDebug" type="Node2D" parent="." unique_id=1024625366 node_paths=PackedStringArray("game_area")]
+position = Vector2(160, 32)
+script = ExtResource("10_ybinm")
+color = Color(1, 0.41568628, 0.34901962, 0.52156866)
+path_colors = Array[Color]([Color(0.5294118, 0.68235296, 1, 1), Color(0.9999655, 0.66882485, 0.61695826, 1), Color(0, 0.7885198, 0, 1), Color(0.90735936, 0.8253736, 1.1551381e-06, 1), Color(0.9786641, 0.00045069636, 0.91198343, 1)])
+game_area = NodePath("../GameArea")
+metadata/_custom_type_script = "uid://bq71qcagkr81j"
+metadata/_edit_lock_ = true
 
 [node name="UnitMover" type="Node" parent="." unique_id=2127812194 node_paths=PackedStringArray("play_areas")]
 script = ExtResource("9_6w4xk")

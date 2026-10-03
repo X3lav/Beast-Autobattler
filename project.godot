@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://n1e7ulvqtsst"
 
 MusicPlayer="*uid://cgoq5wc2lck8e"
 SFXPlayer="*uid://bgviw4g0c5tdg"
+UnitNavigation="*uid://c588k5ghfhtpa"
 
 [display]
 
