@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://dt6i07hxpatns" path="res://scenes/health_bar/health_bar.tscn" id="3_4s270"]
 [ext_resource type="PackedScene" uid="uid://buetw07fujw5n" path="res://scenes/mana_bar/mana_bar.tscn" id="4_u0yfu"]
 [ext_resource type="PackedScene" uid="uid://dtsyvlag38uvp" path="res://scenes/tier_icon/tier_icon.tscn" id="5_hf5vq"]
+[ext_resource type="Script" uid="uid://c0kdpgyfixxc3" path="res://components/finite_state_machine.gd" id="7_4s270"]
+[ext_resource type="Script" uid="uid://4qnwmiw0wra5" path="res://scenes/battle_unit/ai/unit_ai.gd" id="8_u0yfu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0eb53"]
 size = Vector2(36, 36)
@@ -201,6 +203,24 @@ offset_left = -15.0
 offset_top = -21.0
 offset_right = -5.0
 offset_bottom = -11.0
+
+[node name="FSMDebugLabel" type="Label" parent="." unique_id=2103338131]
+offset_left = -65.0
+offset_top = -47.0
+offset_right = 65.0
+offset_bottom = -29.0
+horizontal_alignment = 1
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1575325671 node_paths=PackedStringArray("debug_label")]
+script = ExtResource("7_4s270")
+debug_label = NodePath("../FSMDebugLabel")
+metadata/_custom_type_script = "uid://c0kdpgyfixxc3"
+
+[node name="UnitAI" type="Node" parent="." unique_id=799262198 node_paths=PackedStringArray("actor", "fsm")]
+script = ExtResource("8_u0yfu")
+actor = NodePath("..")
+fsm = NodePath("../FiniteStateMachine")
+metadata/_custom_type_script = "uid://4qnwmiw0wra5"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1322831880]
 libraries/ = SubResource("AnimationLibrary_hf5vq")

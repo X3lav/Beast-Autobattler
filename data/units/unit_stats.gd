@@ -17,7 +17,7 @@ const TEAM_SPRITESHEET := {
 	Team.ENEMY: preload("res://assets/32rogues/rogues.png")
 }
 
-
+const MOVE_ONE_TILE_SPEED := 1
 
 @export var name: String
 
