@@ -2,14 +2,20 @@
 
 [ext_resource type="Script" uid="uid://cc4br1v2jnbk0" path="res://scenes/battle_unit/battle_unit.gd" id="1_rmpo8"]
 [ext_resource type="Texture2D" uid="uid://b42p446vidva7" path="res://assets/32rogues/animals.png" id="1_tah2m"]
+[ext_resource type="Resource" uid="uid://b7ho880vw2rwj" path="res://data/units/gorilla.tres" id="2_hf5vq"]
 [ext_resource type="Script" uid="uid://b7sioti5chm2i" path="res://components/packed_sprite2d.gd" id="2_rmpo8"]
 [ext_resource type="PackedScene" uid="uid://dt6i07hxpatns" path="res://scenes/health_bar/health_bar.tscn" id="3_4s270"]
+[ext_resource type="Script" uid="uid://c8u2oiqmh0ape" path="res://components/hurtbox.gd" id="4_hf5vq"]
 [ext_resource type="PackedScene" uid="uid://buetw07fujw5n" path="res://scenes/mana_bar/mana_bar.tscn" id="4_u0yfu"]
+[ext_resource type="Script" uid="uid://bsywqg5nej2a4" path="res://custom_nodes/detect_range.gd" id="5_1myfu"]
 [ext_resource type="PackedScene" uid="uid://dtsyvlag38uvp" path="res://scenes/tier_icon/tier_icon.tscn" id="5_hf5vq"]
-[ext_resource type="Script" uid="uid://c0kdpgyfixxc3" path="res://components/finite_state_machine.gd" id="7_4s270"]
 [ext_resource type="Script" uid="uid://4qnwmiw0wra5" path="res://scenes/battle_unit/ai/unit_ai.gd" id="8_u0yfu"]
+[ext_resource type="Script" uid="uid://bn42w8wt3ee7l" path="res://custom_nodes/target_finder.gd" id="10_nmiut"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0eb53"]
+size = Vector2(36, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vanes"]
 size = Vector2(36, 36)
 
 [sub_resource type="Animation" id="Animation_tah2m"]
@@ -172,7 +178,10 @@ _data = {
 }
 
 [node name="BattleUnit" type="Area2D" unique_id=1517731581]
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("1_rmpo8")
+stats = ExtResource("2_hf5vq")
 
 [node name="Skin" type="Sprite2D" parent="." unique_id=1174238559]
 texture = ExtResource("1_tah2m")
@@ -184,6 +193,23 @@ metadata/_custom_type_script = "uid://b7sioti5chm2i"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=349778190]
 shape = SubResource("RectangleShape2D_0eb53")
+
+[node name="DetectRange" type="Area2D" parent="." unique_id=254269422 node_paths=PackedStringArray("col_shape")]
+script = ExtResource("5_1myfu")
+col_shape = NodePath("CollisionShape2D")
+base_range_size = 36.0
+metadata/_custom_type_script = "uid://bsywqg5nej2a4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectRange" unique_id=2144468829]
+debug_color = Color(0.5882191, 0.153276, 0.8155763, 0.41960785)
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=889587512]
+script = ExtResource("4_hf5vq")
+metadata/_custom_type_script = "uid://c8u2oiqmh0ape"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=978181509]
+shape = SubResource("RectangleShape2D_vanes")
+debug_color = Color(1, 0, 0, 0.41960785)
 
 [node name="HealthBar" parent="." unique_id=1303646460 instance=ExtResource("3_4s270")]
 offset_left = -15.0
@@ -211,15 +237,15 @@ offset_right = 65.0
 offset_bottom = -29.0
 horizontal_alignment = 1
 
-[node name="FiniteStateMachine" type="Node" parent="." unique_id=1575325671 node_paths=PackedStringArray("debug_label")]
-script = ExtResource("7_4s270")
-debug_label = NodePath("../FSMDebugLabel")
-metadata/_custom_type_script = "uid://c0kdpgyfixxc3"
-
-[node name="UnitAI" type="Node" parent="." unique_id=799262198 node_paths=PackedStringArray("actor", "fsm")]
-script = ExtResource("8_u0yfu")
+[node name="TargetFinder" type="Node" parent="." unique_id=1448655131 node_paths=PackedStringArray("actor")]
+script = ExtResource("10_nmiut")
 actor = NodePath("..")
-fsm = NodePath("../FiniteStateMachine")
+metadata/_custom_type_script = "uid://bn42w8wt3ee7l"
+
+[node name="UnitAI" type="Node" parent="." unique_id=799262198 node_paths=PackedStringArray("debug_label", "actor")]
+script = ExtResource("8_u0yfu")
+debug_label = NodePath("../FSMDebugLabel")
+actor = NodePath("..")
 metadata/_custom_type_script = "uid://4qnwmiw0wra5"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1322831880]
